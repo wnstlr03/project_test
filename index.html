@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 오늘의 MBTI 행운 요정 ✨</title>
+    <style>
+        /* 디자인: 깔끔하고 감성적인 파스텔톤 */
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 { color: #4a90e2; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #e1e8ed;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background-color: #4a90e2;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        button:hover { background-color: #357abd; transform: scale(1.02); }
+        
+        /* 결과 화면 디자인 */
+        #result {
+            margin-top: 2rem;
+            display: none; /* 처음엔 숨김 */
+            padding: 1rem;
+            border-top: 2px dashed #e1e8ed;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .fairy { font-size: 3rem; margin-bottom: 0.5rem; }
+        .luck-title { font-weight: bold; color: #333; margin-top: 10px; }
+        .luck-item { color: #4a90e2; font-size: 1.2rem; font-weight: bold; }
+        .desc { font-size: 0.9rem; color: #666; margin-top: 10px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ 오늘의 행운 찾기 ✨</h1>
+    <p>당신의 MBTI를 선택해 주세요!</p>
+    
+    <select id="mbtiSelect">
+        <option value="INTJ">INTJ</option><option value="INTP">INTP</option>
+        <option value="ENTJ">ENTJ</option><option value="ENTP">ENTP</option>
+        <option value="INFJ">INFJ</option><option value="INFP">INFP</option>
+        <option value="ENFJ">ENFJ</option><option value="ENFP">ENFP</option>
+        <option value="ISTJ">ISTJ</option><option value="ISFJ">ISFJ</option>
+        <option value="ESTJ">ESTJ</option><option value="ESFJ">ESFJ</option>
+        <option value="ISTP">ISTP</option><option value="ISFP">ISFP</option>
+        <option value="ESTP">ESTP</option><option value="ESFP">ESFP</option>
+    </select>
+
+    <button onclick="generateLuck()">행운 확인하기</button>
+
+    <div id="result">
+        <div class="fairy" id="fairyEmoji">🧚‍♀️</div>
+        <div class="luck-title" id="mbtiResult"></div>
+        <div class="luck-item" id="luckItem"></div>
+        <div class="desc" id="luckDesc"></div>
+    </div>
+</div>
+
+<script>
+    // MBTI별 데이터 설정
+    const data = {
+        'I': { fairies: ['🐢느긋한 요정', '📖지혜로운 요정', '🧘침착한 요정'], items: ['노이즈 캔슬링 이어폰', '다이어리와 펜', '따뜻한 차 한 잔'] },
+        'E': { fairies: ['🦁열정적인 요정', '🎤인싸 요정', '🌈에너지 요정'], items: ['화려한 양말', '보조 배터리', '새로 생긴 맛집 쿠폰'] },
+        'N': { fairies: ['🚀우주 요정', '🔮예언가 요정', '🎨상상 요정'], items: ['영감을 주는 책', '독특한 향수', '구름 사진'] },
+        'S': { fairies: ['📐꼼꼼한 요정', '🛠️실용 요정', '🌻성실 요정'], items: ['체크리스트 포스트잇', '편한 운동화', '비타민 영양제'] }
+    };
+
+    const descriptions = [
+        "오늘은 뜻밖의 장소에서 기분 좋은 소식이 들려올 거예요!",
+        "이 아이템을 지니면 집중력이 200% 상승합니다.",
+        "오늘은 주변 사람들에게 먼저 인사를 건네보세요. 행운이 따라옵니다.",
+        "잠시 스마트폰을 내려놓고 창밖을 보세요. 새로운 아이디어가 떠오를 거예요."
+    ];
+
+    function generateLuck() {
+        const mbti = document.getElementById('mbtiSelect').value;
+        const resultDiv = document.getElementById('result');
+        
+        // 간단한 로직: 첫 글자와 두 번째 글자에 따라 요정과 아이템 조합
+        const firstLetter = mbti[0];
+        const secondLetter = mbti[1];
+        
+        const randomFairy = data[firstLetter].fairies[Math.floor(Math.random() * 3)];
+        const randomItem = data[secondLetter].items[Math.floor(Math.random() * 3)];
+        const randomDesc = descriptions[Math.floor(Math.random() * descriptions.length)];
+
+        // 결과 업데이트
+        document.getElementById('mbtiResult').innerText = `${mbti}를 위한 오늘의 요정은?`;
+        document.getElementById('fairyEmoji').innerText = randomFairy.split(' ')[0];
+        document.getElementById('luckItem').innerText = `🍀 행운의 템: ${randomItem}`;
+        document.getElementById('luckDesc').innerText = `"${randomFairy.split(' ')[1]}가 말합니다: ${randomDesc}"`;
+
+        // 결과창 보이기
+        resultDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
